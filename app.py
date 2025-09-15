@@ -130,8 +130,8 @@ def build_app():
 
         gr.Markdown("Made for Swahili/Sheng. Piper for TTS, Faster-Whisper for STT.")
 
-    # Serialize queue to reduce concurrency-related response size mismatches
-    demo.queue(concurrency_count=1)
+    # Enable queue; Gradio 5 defaults to a safe concurrency
+    demo.queue()
     return demo
 
 
